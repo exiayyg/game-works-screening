@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090A0D">
   <title>GAME WORKS</title>
   <link rel="icon" href="data:,">
-  <link rel="preload" as="image" href="./media/st-trajectory-loop.jpg?v=10" fetchpriority="high">
+  <link rel="preload" as="image" href="./media/jiguang-full-match.jpg?v=11" fetchpriority="high">
   <style>
     :root {
       color-scheme: dark;
@@ -188,11 +188,11 @@
 <body>
   <header>
     <nav aria-label="项目导航">
-      <a class="brand" href="#st">GAME WORKS</a>
+      <a class="brand" href="#ice">GAME WORKS</a>
       <div class="anchors">
-        <a href="#st" style="--accent:#64F0FF" aria-label="01 SingularTower">01</a>
+        <a href="#ice" style="--accent:#FF6259" aria-label="01 jiguang_gj">01</a>
         <a href="#mask" style="--accent:#FFAD4E" aria-label="02 南沙面具大乱斗">02</a>
-        <a href="#ice" style="--accent:#FF6259" aria-label="03 jiguang_gj">03</a>
+        <a href="#st" style="--accent:#64F0FF" aria-label="03 SingularTower">03</a>
         <a href="#tide" style="--accent:#7AA7D9" aria-label="04 Demo_CGGE">04</a>
       </div>
     </nav>
@@ -202,33 +202,32 @@
   <main>
     <h1 class="sr">GAME WORKS</h1>
 
-    <section id="st" style="--accent:#64F0FF">
+    <section id="ice" style="--accent:#FF6259">
       <div class="heading">
-        <h2><span>01</span> <em>/</em> SingularTower</h2>
-        <div class="meta"><small>核心玩法可玩切片 · Godot 4.7 + C++</small></div>
+        <h2><span>01</span> <em>/</em> jiguang_gj</h2>
+        <div class="meta"><small>Game Jam 成品 · Godot 4.5</small></div>
       </div>
       <div class="stage" data-player>
         <video
-          data-src="./media/st-trajectory-loop.mp4?v=10"
-          poster="./media/st-trajectory-loop.jpg?v=10"
+          data-src="./media/jiguang-full-match.mp4?v=11"
+          poster="./media/jiguang-full-match.jpg?v=11"
           controls
           preload="none"
           muted
           loop
           playsinline
-          aria-label="SingularTower · 布点与循环"
+          aria-label="jiguang_gj · 双人完整对局"
         ></video>
       </div>
-      <div class="shots" role="group" aria-label="SingularTower片段">
-        <button type="button" data-file="st-trajectory-loop" aria-pressed="true">布点与循环</button>
-        <button type="button" data-file="st-drag-rotate" aria-pressed="false">拖拽旋转</button>
-        <button type="button" data-file="st-perf-tune" aria-pressed="false">万弹调参</button>
+      <div class="shots" role="group" aria-label="jiguang_gj片段">
+        <button type="button" data-file="jiguang-full-match" aria-pressed="true">双人完整对局</button>
+        <button type="button" data-file="jiguang-endgame" aria-pressed="false">拆塔残局</button>
       </div>
       <div class="notes">
-        <p>全场就一门固定炮，靠 9 种机关把一发子弹掰成满屏弹道与循环。</p>
+        <p>双人同屏，拆掉对方的塔就能断掉回蓝。</p>
         <ul>
-          <li>亮区任意位置放置，随时拖拽移动与无级旋转改道</li>
-          <li>C++ 底层实测 1 万子弹 + 5 万波点 + 300 怪稳跑 60 帧</li>
+          <li>迎面两发弹会撞散</li>
+          <li>抢到反弹道具，能把来弹打回去</li>
         </ul>
       </div>
     </section>
@@ -243,55 +242,58 @@
       </div>
       <div class="stage" data-player>
         <video
-          data-src="./media/mask-party-brawl.mp4?v=10"
-          poster="./media/mask-party-brawl.jpg?v=10"
+          data-src="./media/mask-live-match.mp4?v=11"
+          poster="./media/mask-live-match.jpg?v=11"
+          loading="lazy"
           controls
           preload="none"
           muted
           loop
           playsinline
-          aria-label="南沙面具大乱斗 · 四人混战"
+          aria-label="南沙面具大乱斗 · 四人实战"
         ></video>
       </div>
       <div class="shots" role="group" aria-label="南沙面具大乱斗片段">
-        <button type="button" data-file="mask-party-brawl" aria-pressed="true">四人混战</button>
+        <button type="button" data-file="mask-live-match" aria-pressed="true">四人实战</button>
         <button type="button" data-file="mask-ally-betray" aria-pressed="false">结盟与背刺</button>
       </div>
       <div class="notes">
-        <p>2~6 人同屏派对格斗，同面具同阵营不互伤，只看个人击杀数。</p>
+        <p>同面具不互伤，最后按个人击杀数定输赢。</p>
         <ul>
-          <li>对战中随时换面具改阵营，先抱团围殴再反手背刺</li>
-          <li>4 种面具技能，支持键盘与多手柄同屏乱斗</li>
+          <li>同款面具只容两人</li>
+          <li>换一张面具，就能对刚才的队友出手</li>
         </ul>
       </div>
     </section>
 
-    <section id="ice" style="--accent:#FF6259">
+    <section id="st" style="--accent:#64F0FF">
       <div class="heading">
-        <h2><span>03</span> <em>/</em> jiguang_gj</h2>
-        <div class="meta"><small>Game Jam 成品 · Godot 4.5</small></div>
+        <h2><span>03</span> <em>/</em> SingularTower</h2>
+        <div class="meta"><small>核心玩法可玩切片 · Godot 4.7 + C++</small></div>
       </div>
       <div class="stage" data-player>
         <video
-          data-src="./media/jiguang-combat.mp4?v=10"
-          poster="./media/jiguang-combat.jpg?v=10"
+          data-src="./media/st-aim-kills.mp4?v=11"
+          poster="./media/st-aim-kills.jpg?v=11"
+          loading="lazy"
           controls
           preload="none"
           muted
           loop
           playsinline
-          aria-label="jiguang_gj · 开场与对攻"
+          aria-label="SingularTower · 拖拽旋转"
         ></video>
       </div>
-      <div class="shots" role="group" aria-label="jiguang_gj片段">
-        <button type="button" data-file="jiguang-combat" aria-pressed="true">开场与对攻</button>
-        <button type="button" data-file="jiguang-endgame" aria-pressed="false">拆塔残局</button>
+      <div class="shots" role="group" aria-label="SingularTower片段">
+        <button type="button" data-file="st-aim-kills" aria-pressed="true">改道杀敌</button>
+        <button type="button" data-file="st-trajectory-loop" aria-pressed="false">弹道循环</button>
+        <button type="button" data-file="st-perf-tune" aria-pressed="false">万弹调参</button>
       </div>
       <div class="notes">
-        <p>双人同屏 2D 冰火动作推塔，拆塔断对面回蓝，抢道具反杀决胜。</p>
+        <p>炮口固定朝右。拖动机关，再转个角度，把打空的子弹引向来敌。</p>
         <ul>
-          <li>塔倒越多能量球刷越快，双塔全毁加速残局对轰</li>
-          <li>弹幕可空中抵消，吃反弹把对面大招原路打回去</li>
+          <li>子弹喂亮机关才能开路</li>
+          <li>转得越多，弹道越飘</li>
         </ul>
       </div>
     </section>
@@ -303,8 +305,9 @@
       </div>
       <div class="stage" data-player>
         <video
-          data-src="./media/cgge-playthrough.mp4?v=10"
-          poster="./media/cgge-playthrough.jpg?v=10"
+          data-src="./media/cgge-playthrough.mp4?v=11"
+          poster="./media/cgge-playthrough.jpg?v=11"
+          loading="lazy"
           controls
           preload="none"
           muted
@@ -318,10 +321,10 @@
         <button type="button" data-file="cgge-plugin" aria-pressed="false">可视化插件</button>
       </div>
       <div class="notes">
-        <p>海上灯塔短篇剧情与符文解谜，从开场到双结局完整走通。</p>
+        <p>在海上灯塔听对白、找提示，按顺序点亮符文。</p>
         <ul>
-          <li>动态海景、角色说话聚焦过渡与容错重开</li>
-          <li>自研 Godot 中文编辑插件，改对白与布局不用碰代码</li>
+          <li>两条结局都能走通</li>
+          <li>中文编辑器里可以改对白、拖布局</li>
         </ul>
       </div>
     </section>
@@ -332,7 +335,7 @@
     "use strict";
     // 如需将视频单独托管到国内 COS/OSS/CDN，只需把下面改为对应目录地址（以 / 结尾）
     const MEDIA_BASE = "./media/";
-    const VER = "?v=10";
+    const VER = "?v=11";
     const $ = (el, sel) => el.querySelector(sel);
     const stages = [...document.querySelectorAll("[data-player]")];
     const ratios = new Map();
@@ -358,6 +361,7 @@
       for (const stage of stages) {
         const video = $(stage, "video");
         if (stage !== active || manualPause.has(video)) {
+          video.preload = "none";
           pauseForVisibility(video);
           continue;
         }
