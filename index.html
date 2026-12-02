@@ -424,7 +424,7 @@
       };
       video.addEventListener("play", () => {
         if (document.hidden || activeStage() !== stage) pauseForVisibility(video);
-        else manualPause.delete(video);
+        else { sitePause.delete(video); manualPause.delete(video); }
       });
       video.addEventListener("pause", () => {
         const automatic = sitePause.delete(video);
