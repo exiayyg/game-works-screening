@@ -4,11 +4,11 @@
 const scope = new URL(self.registration.scope);
 const mediaPath = new URL('media/', scope).pathname;
 const cachePrefix = 'portfolio-media:' + encodeURIComponent(scope.href) + ':';
-const cacheName = cachePrefix + '1';
+const cacheName = cachePrefix + 'posters-2';
 const dateHeader = 'x-portfolio-stored-at';
 const maxAge = 365 * 86400 * 1000;
-const maxAsset = 24 * 1024 * 1024;
-const maxActive = 32 * 1024 * 1024;
+const maxAsset = 512 * 1024;
+const maxActive = 2 * 1024 * 1024;
 let activeBytes = 0;
 let lastSweep = 0;
 
@@ -145,11 +145,12 @@ function passThrough(response, request, length, finish) {
   return new Response(body,{status:response.status,statusText:response.statusText,headers:response.headers});
 }
 
+// MP4 requests intentionally fall through untouched to the browser's HTTP loader.
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(mediaPath) ||
-      !/^[\w-]+\.(mp4|jpg)$/i.test(url.pathname.slice(mediaPath.length)) ||
+      !/^[\w-]+\.jpg$/i.test(url.pathname.slice(mediaPath.length)) ||
       url.searchParams.size !== 1 || !url.searchParams.get('v') ||
       ['authorization','if-range','if-none-match','if-modified-since','if-match','if-unmodified-since']
         .some(name => request.headers.has(name)) || ['reload','no-store'].includes(request.cache)) return;
