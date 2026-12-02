@@ -478,6 +478,9 @@
     addEventListener("scroll", updateScrollUI, { passive: true });
     addEventListener("resize", updateScrollUI, { passive: true });
     updateScrollUI();
+    if (location.protocol === "https:" && "serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./media-sw.js").catch(() => {}), {once: true});
+    }
   </script>
 </body>
 </html>
