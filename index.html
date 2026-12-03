@@ -163,11 +163,10 @@
     }
     .shots button[aria-pressed="true"] { border-color: var(--accent); color: var(--white); }
     .shots button:hover { color: var(--white); }
+    .shot-caption { color: var(--gray); font-size: 13px; line-height: 1.6; }
 
-    .notes { display: grid; grid-template-columns: 44% 56%; gap: 24px; padding-top: 20px; align-items: start; }
-    .notes p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--white); }
-    .notes ul { margin: 0; padding: 0 0 0 18px; color: #a8adb8; font-size: 14px; line-height: 1.8; }
-    .notes li::marker { font-size: .64em; color: var(--accent); }
+    .notes { padding-top: 18px; }
+    .notes p { margin: 0; max-width: 42em; font-size: 16px; line-height: 1.75; color: var(--white); }
 
     @media (max-width: 680px) {
       nav, main { width: calc(100% - 28px); }
@@ -175,7 +174,7 @@
       h2 { font-size: clamp(16px, 4.6vw, 24px); }
       .meta { gap: 4px; align-items: end; flex-direction: column; }
       .meta small, .meta a { font-size: 10px; padding: 3px 6px; }
-      .notes { grid-template-columns: 1fr; gap: 10px; }
+      .notes { padding-top: 14px; }
       .shots { gap: 6px; }
       .shots button { padding: 7px 12px; font-size: 12px; }
     }
@@ -193,7 +192,7 @@
         <a href="#ice" style="--accent:#FF6259" aria-label="01 jiguang_gj">01</a>
         <a href="#mask" style="--accent:#FFAD4E" aria-label="02 南沙面具大乱斗">02</a>
         <a href="#st" style="--accent:#64F0FF" aria-label="03 SingularTower">03</a>
-        <a href="#tide" style="--accent:#7AA7D9" aria-label="04 Demo_CGGE">04</a>
+        <a href="#tide" style="--accent:#7AA7D9" aria-label="04 对白系统">04</a>
       </div>
     </nav>
     <div id="read" aria-hidden="true"></div>
@@ -219,16 +218,11 @@
           aria-label="jiguang_gj · 双人完整对局"
         ></video>
       </div>
-      <div class="shots" role="group" aria-label="jiguang_gj片段">
-        <button type="button" data-file="jiguang-full-match" aria-pressed="true">双人完整对局</button>
-        <button type="button" data-file="jiguang-endgame" aria-pressed="false">拆塔残局</button>
+      <div class="shots">
+        <span class="shot-caption" data-file="jiguang-full-match">双人完整对局</span>
       </div>
       <div class="notes">
-        <p>双人同屏，拆掉对方的塔就能断掉回蓝。</p>
-        <ul>
-          <li>迎面两发弹会撞散</li>
-          <li>抢到反弹道具，能把来弹打回去</li>
-        </ul>
+        <p>两个人同屏，一个用火，一个用冰，谁的塔被拆，谁就少了回蓝的来源。火球飞过来，你可以用冰弹把它撞掉，也可以抢个反弹道具，把火球送回去。</p>
       </div>
     </section>
 
@@ -253,16 +247,11 @@
           aria-label="南沙面具大乱斗 · 四人实战"
         ></video>
       </div>
-      <div class="shots" role="group" aria-label="南沙面具大乱斗片段">
-        <button type="button" data-file="mask-live-match" aria-pressed="true">四人实战</button>
-        <button type="button" data-file="mask-ally-betray" aria-pressed="false">结盟与背刺</button>
+      <div class="shots">
+        <span class="shot-caption" data-file="mask-live-match">四人实战</span>
       </div>
       <div class="notes">
-        <p>同面具不互伤，最后按个人击杀数定输赢。</p>
-        <ul>
-          <li>同款面具只容两人</li>
-          <li>换一张面具，就能对刚才的队友出手</li>
-        </ul>
+        <p>两到六个人同屏打，一款面具最多两个人戴，戴同款就打不伤彼此。打到一半换张面具，刚才的队友就成了对手，最后按个人击杀数分胜负。</p>
       </div>
     </section>
 
@@ -287,21 +276,16 @@
       <div class="shots" role="group" aria-label="SingularTower片段">
         <button type="button" data-file="st-aim-kills" aria-pressed="true">改道杀敌</button>
         <button type="button" data-file="st-trajectory-loop" aria-pressed="false">弹道循环</button>
-        <button type="button" data-file="st-perf-tune" aria-pressed="false">万弹调参</button>
       </div>
       <div class="notes">
-        <p>炮口固定朝右。拖动机关，再转个角度，把打空的子弹引向来敌。</p>
-        <ul>
-          <li>子弹喂亮机关才能开路</li>
-          <li>转得越多，弹道越飘</li>
-        </ul>
+        <p>全场只有一门不能转的炮，机关随便摆，但得先喂它一发子弹才会亮。怪从侧面过来时，你可以边打边拖动机关、转个角度，让原本打空的子弹拐过去守塔。</p>
       </div>
     </section>
 
     <section id="tide" style="--accent:#7AA7D9">
       <div class="heading">
-        <h2><span>04</span> <em>/</em> Demo_CGGE</h2>
-        <div class="meta"><small>100% 完整 Demo · Godot 4.7</small></div>
+        <h2><span>04</span> <em>/</em> 对白系统</h2>
+        <div class="meta"><small>完整交互演示 · Godot 4.7</small></div>
       </div>
       <div class="stage" data-player>
         <video
@@ -313,19 +297,15 @@
           muted
           loop
           playsinline
-          aria-label="Demo_CGGE · 完整实机"
+          aria-label="对白系统 · 完整实机"
         ></video>
       </div>
-      <div class="shots" role="group" aria-label="Demo_CGGE片段">
+      <div class="shots" role="group" aria-label="对白系统片段">
         <button type="button" data-file="cgge-playthrough" aria-pressed="true">完整实机</button>
         <button type="button" data-file="cgge-plugin" aria-pressed="false">可视化插件</button>
       </div>
       <div class="notes">
-        <p>在海上灯塔听对白、找提示，按顺序点亮符文。</p>
-        <ul>
-          <li>两条结局都能走通</li>
-          <li>中文编辑器里可以改对白、拖布局</li>
-        </ul>
+        <p>在灯塔里听两个人说话，谁开口，谁的立绘就亮起来。玩家可以跟着对白里的提示点亮符文。我做了个中文编辑器，能改台词、调符文顺序，也能拖动对话框。</p>
       </div>
     </section>
   </main>
@@ -452,10 +432,11 @@
 
       const first = section.querySelector("[data-file]").dataset.file;
       if (MEDIA_BASE !== "./media/") video.poster = MEDIA_BASE + first + ".jpg" + VER;
-      for (const shot of section.querySelectorAll("[data-file]")) {
+      const shotButtons = section.querySelectorAll("button[data-file]");
+      for (const shot of shotButtons) {
         shot.onclick = () => {
           if (shot.getAttribute("aria-pressed") === "true") return;
-          section.querySelectorAll("[data-file]").forEach(b => b.setAttribute("aria-pressed", String(b === shot)));
+          shotButtons.forEach(b => b.setAttribute("aria-pressed", String(b === shot)));
           $(stage, ".error")?.remove();
           pauseForVisibility(video);
           manualPause.delete(video);
